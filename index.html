@@ -2,88 +2,636 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090914"><meta name="description" content="NEXORA — Everything Digital. One Place.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090914">
+<meta name="description" content="NEXORA — Everything Digital. One Place.">
 <title>NEXORA — Everything Digital. One Place.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#080811;--panel:#11111e;--panel2:#171729;--line:rgba(255,255,255,.09);--muted:#a3a3b8;--white:#f7f7ff;--purple:#9b6cff;--cyan:#53d9f5;--grad:linear-gradient(110deg,#a56cff 0%,#6e75ff 52%,#42d7ef 100%)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,rgba(107,73,202,.22),transparent 38%),radial-gradient(ellipse at 0% 40%,rgba(48,109,160,.09),transparent 32%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:850;letter-spacing:2px;font-size:23px}.brand b{background:var(--grad);color:transparent;background-clip:text}.navlinks{display:flex;gap:30px;color:#c5c5d5;font-size:13px}.navlinks a:hover{color:white}.navright{display:flex;align-items:center;gap:12px}.pill{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:12px;color:#ddd;background:transparent;cursor:pointer}.hero{padding:90px 0 58px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(164,117,255,.3);background:rgba(130,87,224,.1);color:#cdb6ff;padding:8px 13px;border-radius:999px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#71e6c2;box-shadow:0 0 12px #71e6c2}.hero h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-5px;margin:25px 0 18px;font-weight:850}.gradient{background:var(--grad);color:transparent;background-clip:text}.hero p{color:var(--muted);font-size:16px;line-height:1.7;max-width:570px;margin:0 auto 30px}.search{max-width:590px;margin:auto;display:flex;align-items:center;gap:12px;padding:8px 9px 8px 18px;border:1px solid rgba(173,143,255,.25);background:rgba(19,18,34,.88);border-radius:14px;box-shadow:0 15px 70px rgba(90,54,170,.15)}.search input{width:100%;border:0;outline:0;background:transparent;color:white;font-size:14px}.search input::placeholder{color:#77778e}.search button,.primary{border:0;border-radius:10px;background:var(--grad);color:#080811;font-weight:750;padding:13px 20px;cursor:pointer;white-space:nowrap}.trust{display:flex;justify-content:center;gap:26px;margin-top:22px;color:#77778e;font-size:11px}.trust span{display:flex;align-items:center;gap:7px}.trust i{font-style:normal;color:#a78bfa}.section{padding:44px 0}.sectionhead{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}.kicker{color:#a98bff;font-size:10px;text-transform:uppercase;letter-spacing:2px;font-weight:750}.section h2{font-size:27px;letter-spacing:-1px;margin:8px 0 0}.sub{color:var(--muted);font-size:12px}.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.cat{background:linear-gradient(145deg,rgba(26,25,46,.95),rgba(14,14,25,.95));border:1px solid var(--line);border-radius:15px;padding:19px 16px;transition:.2s;min-height:115px}.cat:hover,.product:hover{transform:translateY(-3px);border-color:rgba(161,119,255,.45)}.caticon{width:35px;height:35px;border-radius:10px;display:grid;place-items:center;background:rgba(153,111,255,.13);color:#c1a8ff;font-size:17px;margin-bottom:14px}.cat strong{display:block;font-size:13px}.cat small{display:block;color:#88889f;font-size:10px;margin-top:5px}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product{border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,#151526,#0e0e19);overflow:hidden;transition:.2s}.productart{height:145px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 40%,rgba(133,94,255,.28),transparent 55%),linear-gradient(135deg,#1d1935,#101323)}.productart.cyan{background:radial-gradient(circle at 50% 40%,rgba(63,199,230,.23),transparent 55%),linear-gradient(135deg,#142532,#101323)}.productart.pink{background:radial-gradient(circle at 50% 40%,rgba(218,105,200,.22),transparent 55%),linear-gradient(135deg,#2b1833,#101323)}.productart.gold{background:radial-gradient(circle at 50% 40%,rgba(232,180,90,.18),transparent 55%),linear-gradient(135deg,#2b2519,#101323)}.glyph{font-size:42px;font-weight:800;color:#d4c3ff;text-shadow:0 0 35px rgba(155,108,255,.6)}.productbody{padding:15px}.tag{font-size:9px;color:#b9a2ff;text-transform:uppercase;letter-spacing:1.2px}.product h3{font-size:14px;margin:8px 0 6px}.product p{font-size:11px;line-height:1.55;color:#9292a8;margin:0;min-height:34px}.productfoot{display:flex;justify-content:space-between;align-items:center;margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}.productfoot strong{font-size:14px}.productfoot strong small{display:block;color:#77778e;font-size:9px;font-weight:500;margin-top:3px}.add-btn{border:1px solid rgba(164,117,255,.35);background:rgba(137,97,240,.13);color:#dfd2ff;border-radius:8px;padding:8px 10px;font-size:10px;cursor:pointer}.details-link{margin-top:13px;border:0;background:none;color:#a994e9;font-size:10px;cursor:pointer;padding:0}.cart-btn{border:1px solid rgba(164,117,255,.35);background:rgba(137,97,240,.15);color:#e8ddff;border-radius:999px;padding:9px 14px;font-size:12px;cursor:pointer}.cart-btn span{display:inline-grid;place-items:center;min-width:19px;height:19px;margin-left:5px;border-radius:50%;background:var(--grad);color:#090914;font-weight:800}.banner{border:1px solid rgba(157,119,255,.2);border-radius:20px;padding:28px 32px;background:radial-gradient(ellipse at 85% 50%,rgba(104,87,212,.2),transparent 45%),linear-gradient(110deg,#171426,#10101b);display:flex;align-items:center;justify-content:space-between;gap:25px}.banner h2{margin:8px 0;font-size:25px}.banner p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 35px;display:flex;justify-content:space-between;align-items:center;color:#77778e;font-size:11px}.footbrand{color:#ddd;font-size:15px;font-weight:800;letter-spacing:1.5px}.footlinks{display:flex;gap:20px}.notice{font-size:10px;color:#9e9ab2;margin-top:16px;text-align:center;border:1px solid rgba(242,190,102,.2);background:rgba(242,190,102,.06);border-radius:10px;padding:12px}.overlay{position:fixed;inset:0;z-index:20;background:rgba(2,2,9,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}.overlay.open{display:flex}.dialog{width:min(480px,100%);position:relative;border:1px solid rgba(170,135,255,.28);border-radius:20px;padding:30px;background:linear-gradient(145deg,#19172b,#0d0d18);box-shadow:0 25px 100px rgba(0,0,0,.5);max-height:88vh;overflow:auto}.dialog h2{font-size:25px;margin:10px 0}.dialog p{color:#aaa9bf;font-size:13px;line-height:1.65}.close{position:absolute;right:15px;top:12px;border:0;background:transparent;color:#aaa;font-size:27px;cursor:pointer}.fineprint{font-size:10px!important;color:#77778e!important;margin-top:17px}.cart-dialog{max-height:85vh;overflow:auto}.cart-items{margin:20px 0}.cart-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}.cart-row small{display:block;color:#8f8da5;margin-top:4px}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:#222039;color:#eee;border-radius:6px;width:25px;height:25px;cursor:pointer}.remove{color:#d99aab!important}.cart-summary{display:flex;justify-content:space-between;padding:15px 0;border-top:1px solid var(--line);font-size:13px}.checkout-btn{width:100%}.empty{color:#999!important}.admin-dialog{width:min(650px,100%)}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.admin-form label{display:flex;flex-direction:column;gap:7px;color:#c9c4dc;font-size:11px}.admin-form label.full{grid-column:1/-1}.admin-form input,.admin-form select,.admin-form textarea,.login-form input{width:100%;border:1px solid var(--line);border-radius:9px;background:#0d0d19;color:#f7f7ff;padding:11px;outline:none}.admin-form textarea{resize:vertical}.admin-form input:focus,.admin-form select:focus,.admin-form textarea:focus,.login-form input:focus{border-color:#9b6cff}.admin-form .checkline{grid-column:1/-1;flex-direction:row;align-items:center}.checkline input{width:auto;accent-color:#9b6cff}.admin-actions{grid-column:1/-1;display:flex;gap:10px}.admin-list-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 10px;padding-top:18px;border-top:1px solid var(--line);font-size:12px}.admin-list-head span{color:#8e8da3;font-size:10px}.admin-product-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.admin-product-row strong{display:block;font-size:12px}.admin-product-row small{display:block;color:#9290a6;font-size:10px;margin-top:4px}.admin-product-actions{display:flex;gap:6px;flex-shrink:0}.admin-product-actions button{border:1px solid var(--line);border-radius:7px;background:#211e35;color:#ddd5f7;padding:7px 9px;font-size:10px;cursor:pointer}.admin-product-actions .danger{color:#ef9eae}.status{font-size:9px;color:#8ce0c0;margin-left:7px}.status.hidden{color:#d5b879}.login-form{display:grid;gap:12px;margin-top:18px}.login-form label{display:grid;gap:7px;font-size:11px;color:#c9c4dc}.message{font-size:12px!important;min-height:18px}.hidden{display:none!important}
-.order-card{padding:15px 0;border-bottom:1px solid var(--line)}.order-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.order-email{font-size:12px;font-weight:700;overflow-wrap:anywhere}.order-total{font-size:12px;font-weight:750}.order-meta{font-size:10px;color:#9290a6;margin-top:6px;overflow-wrap:anywhere}.order-status{display:inline-block;margin-top:9px;padding:5px 9px;border:1px solid rgba(242,190,102,.25);border-radius:999px;color:#e4c27f;font-size:10px}.order-items{margin-top:10px;padding-left:12px;border-left:2px solid rgba(155,108,255,.35)}.order-item{font-size:11px;color:#c9c4dc;margin-top:5px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 75% -10%,rgba(107,73,202,.22),transparent 38%),radial-gradient(ellipse at 0% 40%,rgba(48,109,160,.09),transparent 32%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-weight:850;letter-spacing:2px;font-size:23px}
+.brand b{background:var(--grad);color:transparent;background-clip:text}
+.navlinks{display:flex;gap:30px;color:#c5c5d5;font-size:13px}
+.navlinks a:hover{color:white}
+.navright{display:flex;align-items:center;gap:12px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:12px;color:#ddd;background:transparent;cursor:pointer}
+.hero{padding:90px 0 58px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(164,117,255,.3);background:rgba(130,87,224,.1);color:#cdb6ff;padding:8px 13px;border-radius:999px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:#71e6c2;box-shadow:0 0 12px #71e6c2}
+.hero h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-5px;margin:25px 0 18px;font-weight:850}
+.gradient{background:var(--grad);color:transparent;background-clip:text}
+.hero p{color:var(--muted);font-size:16px;line-height:1.7;max-width:570px;margin:0 auto 30px}
+.search{max-width:590px;margin:auto;display:flex;align-items:center;gap:12px;padding:8px 9px 8px 18px;border:1px solid rgba(173,143,255,.25);background:rgba(19,18,34,.88);border-radius:14px;box-shadow:0 15px 70px rgba(90,54,170,.15)}
+.search input{width:100%;border:0;outline:0;background:transparent;color:white;font-size:14px}
+.search input::placeholder{color:#77778e}
+.search button,.primary{border:0;border-radius:10px;background:var(--grad);color:#080811;font-weight:750;padding:13px 20px;cursor:pointer;white-space:nowrap}
+.trust{display:flex;justify-content:center;gap:26px;margin-top:22px;color:#77778e;font-size:11px}
+.trust span{display:flex;align-items:center;gap:7px}
+.trust i{font-style:normal;color:#a78bfa}
+.section{padding:44px 0}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}
+.kicker{color:#a98bff;font-size:10px;text-transform:uppercase;letter-spacing:2px;font-weight:750}
+.section h2{font-size:27px;letter-spacing:-1px;margin:8px 0 0}
+.sub{color:var(--muted);font-size:12px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cat{background:linear-gradient(145deg,rgba(26,25,46,.95),rgba(14,14,25,.95));border:1px solid var(--line);border-radius:15px;padding:19px 16px;transition:.2s;min-height:115px}
+.cat:hover,.product:hover{transform:translateY(-3px);border-color:rgba(161,119,255,.45)}
+.caticon{width:35px;height:35px;border-radius:10px;display:grid;place-items:center;background:rgba(153,111,255,.13);color:#c1a8ff;font-size:17px;margin-bottom:14px}
+.cat strong{display:block;font-size:13px}
+.cat small{display:block;color:#88889f;font-size:10px;margin-top:5px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.product{border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,#151526,#0e0e19);overflow:hidden;transition:.2s}
+.productart{height:145px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 40%,rgba(133,94,255,.28),transparent 55%),linear-gradient(135deg,#1d1935,#101323)}
+.productart.cyan{background:radial-gradient(circle at 50% 40%,rgba(63,199,230,.23),transparent 55%),linear-gradient(135deg,#142532,#101323)}
+.productart.pink{background:radial-gradient(circle at 50% 40%,rgba(218,105,200,.22),transparent 55%),linear-gradient(135deg,#2b1833,#101323)}
+.productart.gold{background:radial-gradient(circle at 50% 40%,rgba(232,180,90,.18),transparent 55%),linear-gradient(135deg,#2b2519,#101323)}
+.glyph{font-size:42px;font-weight:800;color:#d4c3ff;text-shadow:0 0 35px rgba(155,108,255,.6)}
+.productbody{padding:15px}
+.tag{font-size:9px;color:#b9a2ff;text-transform:uppercase;letter-spacing:1.2px}
+.product h3{font-size:14px;margin:8px 0 6px}
+.product p{font-size:11px;line-height:1.55;color:#9292a8;margin:0;min-height:34px}
+.productfoot{display:flex;justify-content:space-between;align-items:center;margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}
+.productfoot strong{font-size:14px}
+.productfoot strong small{display:block;color:#77778e;font-size:9px;font-weight:500;margin-top:3px}
+.add-btn{border:1px solid rgba(164,117,255,.35);background:rgba(137,97,240,.13);color:#dfd2ff;border-radius:8px;padding:8px 10px;font-size:10px;cursor:pointer}
+.details-link{margin-top:13px;border:0;background:none;color:#a994e9;font-size:10px;cursor:pointer;padding:0}
+.cart-btn{border:1px solid rgba(164,117,255,.35);background:rgba(137,97,240,.15);color:#e8ddff;border-radius:999px;padding:9px 14px;font-size:12px;cursor:pointer}
+.cart-btn span{display:inline-grid;place-items:center;min-width:19px;height:19px;margin-left:5px;border-radius:50%;background:var(--grad);color:#090914;font-weight:800}
+.banner{border:1px solid rgba(157,119,255,.2);border-radius:20px;padding:28px 32px;background:radial-gradient(ellipse at 85% 50%,rgba(104,87,212,.2),transparent 45%),linear-gradient(110deg,#171426,#10101b);display:flex;align-items:center;justify-content:space-between;gap:25px}
+.banner h2{margin:8px 0;font-size:25px}
+.banner p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 35px;display:flex;justify-content:space-between;align-items:center;color:#77778e;font-size:11px}
+.footbrand{color:#ddd;font-size:15px;font-weight:800;letter-spacing:1.5px}
+.footlinks{display:flex;gap:20px}
+.notice{font-size:10px;color:#9e9ab2;margin-top:16px;text-align:center;border:1px solid rgba(242,190,102,.2);background:rgba(242,190,102,.06);border-radius:10px;padding:12px}
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(2,2,9,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+.overlay.open{display:flex}
+.dialog{width:min(480px,100%);position:relative;border:1px solid rgba(170,135,255,.28);border-radius:20px;padding:30px;background:linear-gradient(145deg,#19172b,#0d0d18);box-shadow:0 25px 100px rgba(0,0,0,.5);max-height:88vh;overflow:auto}
+.dialog h2{font-size:25px;margin:10px 0}
+.dialog p{color:#aaa9bf;font-size:13px;line-height:1.65}
+.close{position:absolute;right:15px;top:12px;border:0;background:transparent;color:#aaa;font-size:27px;cursor:pointer}
+.fineprint{font-size:10px!important;color:#77778e!important;margin-top:17px}
+.cart-dialog{max-height:85vh;overflow:auto}
+.cart-items{margin:20px 0}
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
+.cart-row small{display:block;color:#8f8da5;margin-top:4px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{border:1px solid var(--line);background:#222039;color:#eee;border-radius:6px;width:25px;height:25px;cursor:pointer}
+.remove{color:#d99aab!important}
+.cart-summary{display:flex;justify-content:space-between;padding:15px 0;border-top:1px solid var(--line);font-size:13px}
+.checkout-btn{width:100%}
+.empty{color:#999!important}
+.admin-dialog{width:min(650px,100%)}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.admin-form label{display:flex;flex-direction:column;gap:7px;color:#c9c4dc;font-size:11px}
+.admin-form label.full{grid-column:1/-1}
+.admin-form input,.admin-form select,.admin-form textarea,.login-form input{width:100%;border:1px solid var(--line);border-radius:9px;background:#0d0d19;color:#f7f7ff;padding:11px;outline:none}
+.admin-form textarea{resize:vertical}
+.admin-form input:focus,.admin-form select:focus,.admin-form textarea:focus,.login-form input:focus{border-color:#9b6cff}
+.admin-form .checkline{grid-column:1/-1;flex-direction:row;align-items:center}
+.checkline input{width:auto;accent-color:#9b6cff}
+.admin-actions{grid-column:1/-1;display:flex;gap:10px}
+.admin-list-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 10px;padding-top:18px;border-top:1px solid var(--line);font-size:12px}
+.admin-list-head span{color:#8e8da3;font-size:10px}
+.admin-product-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.admin-product-row strong{display:block;font-size:12px}
+.admin-product-row small{display:block;color:#9290a6;font-size:10px;margin-top:4px}
+.admin-product-actions{display:flex;gap:6px;flex-shrink:0}
+.admin-product-actions button{border:1px solid var(--line);border-radius:7px;background:#211e35;color:#ddd5f7;padding:7px 9px;font-size:10px;cursor:pointer}
+.admin-product-actions .danger{color:#ef9eae}
+.status{font-size:9px;color:#8ce0c0;margin-left:7px}
+.status.hidden{color:#d5b879}
+.login-form{display:grid;gap:12px;margin-top:18px}
+.login-form label{display:grid;gap:7px;font-size:11px;color:#c9c4dc}
+.message{font-size:12px!important;min-height:18px}
+.hidden{display:none!important}
+.order-card{padding:15px 0;border-bottom:1px solid var(--line)}
+.order-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.order-email{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.order-total{font-size:12px;font-weight:750}
+.order-meta{font-size:10px;color:#9290a6;margin-top:6px;overflow-wrap:anywhere}
+.order-status{display:inline-block;margin-top:9px;padding:5px 9px;border:1px solid rgba(242,190,102,.25);border-radius:999px;color:#e4c27f;font-size:10px}
+.order-items{margin-top:10px;padding-left:12px;border-left:2px solid rgba(155,108,255,.35)}
+.order-item{font-size:11px;color:#c9c4dc;margin-top:5px}
+.order-status-controls{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap;align-items:center}
+.order-status-select{background:#171729;color:white;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:11px}
+.order-save{border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:11px;color:#ddd;background:#211e35;cursor:pointer}
+.order-save:disabled{opacity:.5;cursor:wait}
 @media(max-width:850px){.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.navlinks{gap:15px}.hero{padding-top:70px}}
-@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.nav{height:65px}.navlinks{display:none}.pill{padding:8px 11px}.hero{padding:65px 0 35px}.hero h1{letter-spacing:-3px}.hero p{font-size:14px}.search{gap:7px}.search button{padding:12px 13px;font-size:12px}.trust{gap:12px;flex-wrap:wrap;font-size:10px}.section{padding:32px 0}.section h2{font-size:23px}.categories{grid-template-columns:repeat(2,1fr);gap:9px}.cat{min-height:105px;padding:14px}.products{gap:10px}.productart{height:115px}.productbody{padding:12px}.banner{padding:23px;display:block}.footer{display:block;text-align:center}.footlinks{justify-content:center;margin-top:15px}.admin-form{grid-template-columns:1fr}.admin-form label.full,.admin-form .checkline,.admin-actions{grid-column:auto}.admin-product-row{align-items:flex-start}.admin-product-actions{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:560px){
+.wrap{width:min(100% - 28px,1160px)}
+.nav{height:65px}
+.navlinks{display:none}
+.pill{padding:8px 11px}
+.hero{padding:65px 0 35px}
+.hero h1{letter-spacing:-3px}
+.hero p{font-size:14px}
+.search{gap:7px}
+.search button{padding:12px 13px;font-size:12px}
+.trust{gap:12px;flex-wrap:wrap;font-size:10px}
+.section{padding:32px 0}
+.section h2{font-size:23px}
+.categories{grid-template-columns:repeat(2,1fr);gap:9px}
+.cat{min-height:105px;padding:14px}
+.products{gap:10px}
+.productart{height:115px}
+.productbody{padding:12px}
+.banner{padding:23px;display:block}
+.footer{display:block;text-align:center}
+.footlinks{justify-content:center;margin-top:15px}
+.admin-form{grid-template-columns:1fr}
+.admin-form label.full,.admin-form .checkline,.admin-actions{grid-column:auto}
+.admin-product-row{align-items:flex-start}
+.admin-product-actions{flex-wrap:wrap;justify-content:flex-end}
+}
 </style>
 </head>
 <body>
-<header class="wrap nav"><a class="brand" href="#home">NEXO<span class="gradient">RA</span></a><nav class="navlinks"><a href="#categories">Categories</a><a href="#discover">Discover</a><a href="#about">About</a></nav><div class="navright"><a class="pill" href="#discover">Explore marketplace ↗</a><button class="pill" id="openAdmin" type="button">Manage</button><button class="cart-btn" id="openCart" type="button">Bag <span id="cartCount">0</span></button></div></header>
+
+<header class="wrap nav">
+<a class="brand" href="#home">NEXO<span class="gradient">RA</span></a>
+<nav class="navlinks">
+<a href="#categories">Categories</a>
+<a href="#discover">Discover</a>
+<a href="#about">About</a>
+</nav>
+<div class="navright">
+<a class="pill" href="#discover">Explore marketplace ↗</a>
+<button class="pill" id="openAdmin" type="button">Manage</button>
+<button class="cart-btn" id="openCart" type="button">Bag <span id="cartCount">0</span></button>
+</div>
+</header>
+
 <main id="home">
-<section class="wrap hero"><div class="eyebrow"><span class="dot"></span> YOUR DIGITAL WORLD STARTS HERE</div><h1>Everything <span class="gradient">Digital.</span><br>One Place.</h1><p>Discover the tools, platforms and digital experiences that move your world forward. All in one place.</p><form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Search digital products, tools and more..." aria-label="Search products"><button type="submit">Search</button></form><div class="trust"><span><i>✦</i> Digital discovery</span><span><i>✦</i> Curated categories</span><span><i>✦</i> One destination</span></div></section>
-<section class="wrap section" id="categories"><div class="sectionhead"><div><div class="kicker">Explore the ecosystem</div><h2>Find your next digital essential.</h2></div><div class="sub">One marketplace. Many possibilities.</div></div><div class="categories">
+<section class="wrap hero">
+<div class="eyebrow"><span class="dot"></span> YOUR DIGITAL WORLD STARTS HERE</div>
+<h1>Everything <span class="gradient">Digital.</span><br>One Place.</h1>
+<p>Discover the tools, platforms and digital experiences that move your world forward. All in one place.</p>
+<form class="search" id="searchForm">
+<input id="searchInput" type="search" placeholder="Search digital products, tools and more..." aria-label="Search products">
+<button type="submit">Search</button>
+</form>
+<div class="trust">
+<span><i>✦</i> Digital discovery</span>
+<span><i>✦</i> Curated categories</span>
+<span><i>✦</i> One destination</span>
+</div>
+</section>
+
+<section class="wrap section" id="categories">
+<div class="sectionhead">
+<div><div class="kicker">Explore the ecosystem</div><h2>Find your next digital essential.</h2></div>
+<div class="sub">One marketplace. Many possibilities.</div>
+</div>
+<div class="categories">
 <a class="cat" href="#discover" data-filter="AI & Software"><div class="caticon">✧</div><strong>AI & Software</strong><small>Tools that make more possible</small></a>
 <a class="cat" href="#discover" data-filter="Entertainment"><div class="caticon">▷</div><strong>Entertainment</strong><small>Streaming and digital media</small></a>
 <a class="cat" href="#discover" data-filter="Gaming"><div class="caticon">⌘</div><strong>Gaming</strong><small>Level up your play</small></a>
 <a class="cat" href="#discover" data-filter="Education"><div class="caticon">▤</div><strong>Education</strong><small>Learn something new</small></a>
 <a class="cat" href="#discover" data-filter="Creative Tools"><div class="caticon">✎</div><strong>Creative Tools</strong><small>Bring ideas to life</small></a>
-</div></section>
-<section class="wrap section" id="discover"><div class="sectionhead"><div><div class="kicker">The NEXORA selection</div><h2>Explore the digital universe.</h2></div><div class="sub" id="resultCount">Loading products…</div></div><div class="products" id="productGrid"></div><div class="notice" id="catalogNotice">Products are loaded from the NEXORA catalogue.</div></section>
-<section class="wrap section" id="about"><div class="banner"><div><div class="kicker">The future is digital</div><h2>More discovery. Less searching.</h2><p>NEXORA brings digital categories together in one clear, modern destination.<br>Our journey is just getting started.</p></div><a class="primary" href="#categories">Explore categories ↗</a></div></section>
+</div>
+</section>
+
+<section class="wrap section" id="discover">
+<div class="sectionhead">
+<div><div class="kicker">The NEXORA selection</div><h2>Explore the digital universe.</h2></div>
+<div class="sub" id="resultCount">Loading products…</div>
+</div>
+<div class="products" id="productGrid"></div>
+<div class="notice" id="catalogNotice">Products are loaded from the NEXORA catalogue.</div>
+</section>
+
+<section class="wrap section" id="about">
+<div class="banner">
+<div>
+<div class="kicker">The future is digital</div>
+<h2>More discovery. Less searching.</h2>
+<p>NEXORA brings digital categories together in one clear, modern destination.<br>Our journey is just getting started.</p>
+</div>
+<a class="primary" href="#categories">Explore categories ↗</a>
+</div>
+</section>
 </main>
-<div class="overlay" id="detailOverlay"><section class="dialog"><button class="close" data-close="detailOverlay">×</button><div class="kicker">PRODUCT DETAILS</div><h2 id="detailTitle">Product</h2><p id="detailDescription"></p><div class="productfoot"><strong id="detailPrice"></strong><button class="primary" id="detailAdd">Add to bag</button></div></section></div>
-<div class="overlay" id="cartOverlay"><section class="dialog cart-dialog"><button class="close" data-close="cartOverlay">×</button><div class="kicker">YOUR SELECTION</div><h2>Your bag <span id="cartTotalCount">(0)</span></h2><div id="cartItems" class="cart-items"><p class="empty">Your bag is empty.</p></div><div class="cart-summary"><span>Subtotal</span><strong id="cartSubtotal">€0.00</strong></div>
+
+<div class="overlay" id="detailOverlay">
+<section class="dialog">
+<button class="close" data-close="detailOverlay">×</button>
+<div class="kicker">PRODUCT DETAILS</div>
+<h2 id="detailTitle">Product</h2>
+<p id="detailDescription"></p>
+<div class="productfoot">
+<strong id="detailPrice"></strong>
+<button class="primary" id="detailAdd">Add to bag</button>
+</div>
+</section>
+</div>
+
+<div class="overlay" id="cartOverlay">
+<section class="dialog cart-dialog">
+<button class="close" data-close="cartOverlay">×</button>
+<div class="kicker">YOUR SELECTION</div>
+<h2>Your bag <span id="cartTotalCount">(0)</span></h2>
+<div id="cartItems" class="cart-items"><p class="empty">Your bag is empty.</p></div>
+<div class="cart-summary"><span>Subtotal</span><strong id="cartSubtotal">€0.00</strong></div>
 <form id="checkoutForm" style="display:grid;gap:12px">
-<label style="display:grid;gap:7px;color:#c9c4dc;font-size:12px">Your email address<input id="checkoutEmail" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" style="width:100%;border:1px solid var(--line);border-radius:9px;background:#0d0d19;color:white;padding:12px"></label>
+<label style="display:grid;gap:7px;color:#c9c4dc;font-size:12px">
+Your email address
+<input id="checkoutEmail" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" style="width:100%;border:1px solid var(--line);border-radius:9px;background:#0d0d19;color:white;padding:12px">
+</label>
 <button class="primary checkout-btn" id="checkoutButton" type="submit">Place order</button>
 <p class="message" id="checkoutMessage" role="status" aria-live="polite"></p>
-</form><p class="fineprint">No payment is collected yet. Your order will be created as pending. Do not pay anyone until an official payment method is connected.</p></section></div>
-<div class="overlay" id="adminOverlay"><section class="dialog admin-dialog"><button class="close" data-close="adminOverlay">×</button><div class="kicker">SECURE STORE MANAGEMENT</div><h2 id="adminTitle">Administrator access</h2>
-<div id="loginPanel"><p>Sign in with the NEXORA administrator account to manage the catalogue.</p><form id="loginForm" class="login-form"><label>Email<input id="loginEmail" type="email" autocomplete="username" required value="realnexora.business@gmail.com"></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your Supabase password"></label><button class="primary" type="submit" id="loginButton">Sign in</button><p class="message" id="loginMessage" role="status"></p></form></div>
-<div id="adminPanel" class="hidden"><p class="admin-intro">Signed in as <strong id="adminEmail"></strong>. Changes are saved to the Supabase database.</p><button class="pill" id="signOut" type="button">Sign out</button>
-<form id="productForm" class="admin-form"><input type="hidden" id="editId"><label>Product name<input id="productName" required maxlength="100" placeholder="e.g. Creator Toolkit"></label><label>Category<select id="productCategory"><option>AI & Software</option><option>Entertainment</option><option>Gaming</option><option>Education</option><option>Creative Tools</option><option>Digital Services</option></select></label><label>Price (EUR)<input id="productPrice" type="number" min="0" step="0.01" required placeholder="4.99"></label><label class="full">Description<textarea id="productDescription" rows="3" maxlength="500" required placeholder="Describe what the customer receives..."></textarea></label><label class="full">Image URL (optional)<input id="productImage" type="url" placeholder="https://..."></label><label class="checkline"><input id="productPublished" type="checkbox" checked> Visible in public catalogue</label><div class="admin-actions"><button class="primary" type="submit" id="saveProduct">Add product</button><button class="pill" type="button" id="cancelEdit">Clear</button></div><p class="message full" id="adminMessage" role="status"></p></form>
-<div class="admin-list-head"><strong>Your catalogue</strong><span id="adminProductCount">0 products</span></div><div id="adminProductList"></div>
+</form>
+<p class="fineprint">No payment is collected yet. Your order will be created as pending. Do not pay anyone until an official payment method is connected.</p>
+</section>
+</div>
 
-<!-- PRIVATE CUSTOMER ORDERS -->
-<div class="admin-list-head"><strong>Customer orders</strong><button class="pill" type="button" id="refreshOrders">Refresh</button></div>
+<div class="overlay" id="adminOverlay">
+<section class="dialog admin-dialog">
+<button class="close" data-close="adminOverlay">×</button>
+<div class="kicker">SECURE STORE MANAGEMENT</div>
+<h2 id="adminTitle">Administrator access</h2>
+
+<div id="loginPanel">
+<p>Sign in with the NEXORA administrator account to manage the catalogue.</p>
+<form id="loginForm" class="login-form">
+<label>Email<input id="loginEmail" type="email" autocomplete="username" required value="realnexora.business@gmail.com"></label>
+<label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your Supabase password"></label>
+<button class="primary" type="submit" id="loginButton">Sign in</button>
+<p class="message" id="loginMessage" role="status"></p>
+</form>
+</div>
+
+<div id="adminPanel" class="hidden">
+<p class="admin-intro">Signed in as <strong id="adminEmail"></strong>. Changes are saved to the Supabase database.</p>
+<button class="pill" id="signOut" type="button">Sign out</button>
+
+<form id="productForm" class="admin-form">
+<input type="hidden" id="editId">
+<label>Product name<input id="productName" required maxlength="100" placeholder="e.g. Creator Toolkit"></label>
+<label>Category
+<select id="productCategory">
+<option>AI & Software</option>
+<option>Entertainment</option>
+<option>Gaming</option>
+<option>Education</option>
+<option>Creative Tools</option>
+<option>Digital Services</option>
+</select>
+</label>
+<label>Price (EUR)<input id="productPrice" type="number" min="0" step="0.01" required placeholder="4.99"></label>
+<label class="full">Description<textarea id="productDescription" rows="3" maxlength="500" required placeholder="Describe what the customer receives..."></textarea></label>
+<label class="full">Image URL (optional)<input id="productImage" type="url" placeholder="https://..."></label>
+<label class="checkline"><input id="productPublished" type="checkbox" checked> Visible in public catalogue</label>
+<div class="admin-actions">
+<button class="primary" type="submit" id="saveProduct">Add product</button>
+<button class="pill" type="button" id="cancelEdit">Clear</button>
+</div>
+<p class="message full" id="adminMessage" role="status"></p>
+</form>
+
+<div class="admin-list-head">
+<strong>Your catalogue</strong>
+<span id="adminProductCount">0 products</span>
+</div>
+<div id="adminProductList"></div>
+
+<div class="admin-list-head">
+<strong>Customer orders</strong>
+<button class="pill" type="button" id="refreshOrders">Refresh</button>
+</div>
 <div id="adminOrdersList"><p class="empty">Orders will appear here.</p></div>
 </div>
-<p class="fineprint">Access is checked with Supabase Authentication and database Row Level Security. Never share your password or secret service-role key.</p></section></div>
-<footer class="wrap footer"><div><div class="footbrand">NEXORA</div><div style="margin-top:7px">Everything Digital. One Place.</div></div><div class="footlinks"><a href="#about">About</a><a href="mailto:hello@nexora.store">Contact</a><a href="#home">Back to top ↑</a></div><div>© 2026 NEXORA</div></footer>
+
+<p class="fineprint">Access is checked with Supabase Authentication and database Row Level Security. Never share your password or secret service-role key.</p>
+</section>
+</div>
+
+<footer class="wrap footer">
+<div>
+<div class="footbrand">NEXORA</div>
+<div style="margin-top:7px">Everything Digital. One Place.</div>
+</div>
+<div class="footlinks">
+<a href="#about">About</a>
+<a href="mailto:hello@nexora.store">Contact</a>
+<a href="#home">Back to top ↑</a>
+</div>
+<div>© 2026 NEXORA</div>
+</footer>
+
 <script>
 const SUPABASE_URL='https://vzevvbjcuugacqdpsqwp.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_5138A3R_gNB887NJQSQzcg_5hyZACqW';
 const ADMIN_USER_ID='b6444ed1-3cc3-4267-87b6-22dd1fac1e72';
+
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
 let catalog={},cart={},activeCategory='',detailId=null,currentUser=null;
-const grid=document.getElementById('productGrid'),input=document.getElementById('searchInput'),count=document.getElementById('resultCount');
-const symbols={'AI & Software':'✳','Entertainment':'▷','Gaming':'⌘','Education':'▤','Creative Tools':'✎','Digital Services':'◈'};
-const colors={'AI & Software':'','Entertainment':'pink','Gaming':'cyan','Education':'gold','Creative Tools':'pink','Digital Services':'cyan'};
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function openOverlay(id){const e=document.getElementById(id);e.classList.add('open');e.setAttribute('aria-hidden','false')}
-function closeOverlay(id){const e=document.getElementById(id);e.classList.remove('open');e.setAttribute('aria-hidden','true')}
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeOverlay(b.dataset.close)));
-document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeOverlay(o.id)}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.open').forEach(o=>closeOverlay(o.id))});
-function publicProducts(){return Object.entries(catalog).filter(([id,p])=>p.is_active!==false&&(!activeCategory||p.category===activeCategory)&&(!input.value.trim()||(p.name+' '+p.category+' '+(p.description||'')).toLowerCase().includes(input.value.trim().toLowerCase())))}
-function renderProducts(){const entries=publicProducts();grid.innerHTML=entries.map(([id,p])=>`<article class="product"><div class="productart ${colors[p.category]||''}">${p.image_url?`<img src="${esc(p.image_url)}" alt="" style="width:100%;height:100%;object-fit:cover">`:`<div class="glyph">${symbols[p.category]||'◈'}</div>`}</div><div class="productbody"><div class="tag">${esc(p.category||'Digital')}</div><h3>${esc(p.name)}</h3><p>${esc(p.description||'')}</p><div class="productfoot"><strong>€${Number(p.price).toFixed(2)}<small>${esc(p.currency||'EUR')}</small></strong><button class="add-btn" data-add="${esc(id)}">Add to bag +</button></div><button class="details-link" data-details="${esc(id)}">View details ↗</button></div></article>`).join('');count.textContent=entries.length+' '+(entries.length===1?'product':'products');grid.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>add(b.dataset.add)));grid.querySelectorAll('[data-details]').forEach(b=>b.addEventListener('click',()=>showDetails(b.dataset.details)));document.getElementById('catalogNotice').textContent=entries.length?'Catalogue updated from NEXORA database.':'No products are published yet. Check back soon.'}
-async function loadProducts(){count.textContent='Loading products…';const {data,error}=await supabaseClient.from('products').select('id,name,slug,description,price,currency,category,image_url,is_active').eq('is_active',true).order('created_at',{ascending:false});if(error){count.textContent='Could not load catalogue';document.getElementById('catalogNotice').textContent='Catalogue connection error: '+error.message;return}catalog={};(data||[]).forEach(p=>catalog[p.id]=p);renderProducts();renderCart()}
-function add(id){if(!catalog[id])return;cart[id]=(cart[id]||0)+1;renderCart()}
-function showDetails(id){detailId=id;const p=catalog[id];if(!p)return;document.getElementById('detailTitle').textContent=p.name;document.getElementById('detailDescription').textContent=p.description||'';document.getElementById('detailPrice').textContent='€'+Number(p.price).toFixed(2);openOverlay('detailOverlay')}
-document.getElementById('detailAdd').addEventListener('click',()=>{add(detailId);closeOverlay('detailOverlay');openOverlay('cartOverlay')});
-document.getElementById('openCart').addEventListener('click',()=>openOverlay('cartOverlay'));
-function renderCart(){const entries=Object.entries(cart).filter(([id,q])=>q>0&&catalog[id]);const qty=entries.reduce((n,[id,q])=>n+q,0);document.getElementById('cartCount').textContent=qty;document.getElementById('cartTotalCount').textContent='('+qty+')';const box=document.getElementById('cartItems');if(!entries.length)box.innerHTML='<p class="empty">Your bag is empty. Discover something digital.</p>';else box.innerHTML=entries.map(([id,q])=>{const p=catalog[id];return `<div class="cart-row"><div><strong>${esc(p.name)}</strong><small>€${Number(p.price).toFixed(2)}</small></div><div class="qty"><button type="button" data-dec="${esc(id)}">−</button><span>${q}</span><button type="button" data-inc="${esc(id)}">+</button><button type="button" class="remove" data-remove="${esc(id)}">×</button></div></div>`}).join('');const total=entries.reduce((n,[id,q])=>n+Number(catalog[id].price)*q,0);document.getElementById('cartSubtotal').textContent='€'+total.toFixed(2);document.getElementById('checkoutButton').disabled=!entries.length;box.querySelectorAll('[data-inc]').forEach(b=>b.addEventListener('click',()=>add(b.dataset.inc)));box.querySelectorAll('[data-dec]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.dec;cart[id]--;if(cart[id]<=0)delete cart[id];renderCart()}));box.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{delete cart[b.dataset.remove];renderCart()}))}
-document.getElementById('checkoutForm').addEventListener('submit',async e=>{e.preventDefault();const button=document.getElementById('checkoutButton'),message=document.getElementById('checkoutMessage'),email=document.getElementById('checkoutEmail').value.trim();const entries=Object.entries(cart).filter(([id,q])=>q>0&&catalog[id]);if(!entries.length){message.textContent='Your bag is empty.';return}if(!email){message.textContent='Please enter your email address.';return}button.disabled=true;message.textContent='Creating your order…';const items=entries.map(([id,quantity])=>({product_id:id,quantity}));try{const {data,error}=await supabaseClient.rpc('create_order',{p_customer_email:email,p_items:items});if(error)throw error;if(!data||!data.order_id)throw new Error('The order response was incomplete.');cart={};renderCart();message.textContent='Order created successfully. Order ID: '+data.order_id+'. Total: '+Number(data.total).toFixed(2)+' '+data.currency+'. Status: '+data.status+'.';}catch(err){message.textContent='Could not create order: '+(err.message||'Please try again.')}finally{button.disabled=!Object.keys(cart).length}});
-document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();renderProducts();document.getElementById('discover').scrollIntoView({behavior:'smooth'})});input.addEventListener('input',renderProducts);document.querySelectorAll('[data-filter]').forEach(a=>a.addEventListener('click',()=>{activeCategory=a.dataset.filter;renderProducts()}));
+
+const grid=document.getElementById('productGrid');
+const input=document.getElementById('searchInput');
+const count=document.getElementById('resultCount');
+
+const symbols={
+  'AI & Software':'✳',
+  'Entertainment':'▷',
+  'Gaming':'⌘',
+  'Education':'▤',
+  'Creative Tools':'✎',
+  'Digital Services':'◈'
+};
+
+const colors={
+  'AI & Software':'',
+  'Entertainment':'pink',
+  'Gaming':'cyan',
+  'Education':'gold',
+  'Creative Tools':'pink',
+  'Digital Services':'cyan'
+};
+
+function esc(v){
+  return String(v??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function openOverlay(id){
+  const e=document.getElementById(id);
+  e.classList.add('open');
+  e.setAttribute('aria-hidden','false');
+}
+
+function closeOverlay(id){
+  const e=document.getElementById(id);
+  e.classList.remove('open');
+  e.setAttribute('aria-hidden','true');
+}
+
+document.querySelectorAll('[data-close]').forEach(b=>{
+  b.addEventListener('click',()=>closeOverlay(b.dataset.close));
+});
+
+document.querySelectorAll('.overlay').forEach(o=>{
+  o.addEventListener('click',e=>{
+    if(e.target===o)closeOverlay(o.id);
+  });
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    document.querySelectorAll('.overlay.open').forEach(o=>closeOverlay(o.id));
+  }
+});
+
+function publicProducts(){
+  return Object.entries(catalog).filter(([id,p])=>
+    p.is_active!==false&&
+    (!activeCategory||p.category===activeCategory)&&
+    (!input.value.trim()||
+      (p.name+' '+p.category+' '+(p.description||''))
+      .toLowerCase()
+      .includes(input.value.trim().toLowerCase())
+    )
+  );
+}
+
+function renderProducts(){
+  const entries=publicProducts();
+
+  grid.innerHTML=entries.map(([id,p])=>`
+    <article class="product">
+      <div class="productart ${colors[p.category]||''}">
+        ${p.image_url
+          ?`<img src="${esc(p.image_url)}" alt="" style="width:100%;height:100%;object-fit:cover">`
+          :`<div class="glyph">${symbols[p.category]||'◈'}</div>`
+        }
+      </div>
+      <div class="productbody">
+        <div class="tag">${esc(p.category||'Digital')}</div>
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.description||'')}</p>
+        <div class="productfoot">
+          <strong>€${Number(p.price).toFixed(2)}<small>${esc(p.currency||'EUR')}</small></strong>
+          <button class="add-btn" data-add="${esc(id)}">Add to bag +</button>
+        </div>
+        <button class="details-link" data-details="${esc(id)}">View details ↗</button>
+      </div>
+    </article>
+  `).join('');
+
+  count.textContent=entries.length+' '+(entries.length===1?'product':'products');
+
+  grid.querySelectorAll('[data-add]').forEach(b=>{
+    b.addEventListener('click',()=>add(b.dataset.add));
+  });
+
+  grid.querySelectorAll('[data-details]').forEach(b=>{
+    b.addEventListener('click',()=>showDetails(b.dataset.details));
+  });
+
+  document.getElementById('catalogNotice').textContent=entries.length
+    ?'Catalogue updated from NEXORA database.'
+    :'No products are published yet. Check back soon.';
+}
+
+async function loadProducts(){
+  count.textContent='Loading products…';
+
+  const {data,error}=await supabaseClient
+    .from('products')
+    .select('id,name,slug,description,price,currency,category,image_url,is_active')
+    .eq('is_active',true)
+    .order('created_at',{ascending:false});
+
+  if(error){
+    count.textContent='Could not load catalogue';
+    document.getElementById('catalogNotice').textContent='Catalogue connection error: '+error.message;
+    return;
+  }
+
+  catalog={};
+  (data||[]).forEach(p=>catalog[p.id]=p);
+  renderProducts();
+  renderCart();
+}
+
+function add(id){
+  if(!catalog[id])return;
+  cart[id]=(cart[id]||0)+1;
+  renderCart();
+}
+
+function showDetails(id){
+  detailId=id;
+  const p=catalog[id];
+  if(!p)return;
+
+  document.getElementById('detailTitle').textContent=p.name;
+  document.getElementById('detailDescription').textContent=p.description||'';
+  document.getElementById('detailPrice').textContent='€'+Number(p.price).toFixed(2);
+  openOverlay('detailOverlay');
+}
+
+document.getElementById('detailAdd').addEventListener('click',()=>{
+  add(detailId);
+  closeOverlay('detailOverlay');
+  openOverlay('cartOverlay');
+});
+
+document.getElementById('openCart').addEventListener('click',()=>{
+  openOverlay('cartOverlay');
+});
+
+function renderCart(){
+  const entries=Object.entries(cart).filter(([id,q])=>q>0&&catalog[id]);
+  const qty=entries.reduce((n,[id,q])=>n+q,0);
+
+  document.getElementById('cartCount').textContent=qty;
+  document.getElementById('cartTotalCount').textContent='('+qty+')';
+
+  const box=document.getElementById('cartItems');
+
+  if(!entries.length){
+    box.innerHTML='<p class="empty">Your bag is empty. Discover something digital.</p>';
+  }else{
+    box.innerHTML=entries.map(([id,q])=>{
+      const p=catalog[id];
+      return `
+        <div class="cart-row">
+          <div>
+            <strong>${esc(p.name)}</strong>
+            <small>€${Number(p.price).toFixed(2)}</small>
+          </div>
+          <div class="qty">
+            <button type="button" data-dec="${esc(id)}">−</button>
+            <span>${q}</span>
+            <button type="button" data-inc="${esc(id)}">+</button>
+            <button type="button" class="remove" data-remove="${esc(id)}">×</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const total=entries.reduce((n,[id,q])=>n+Number(catalog[id].price)*q,0);
+
+  document.getElementById('cartSubtotal').textContent='€'+total.toFixed(2);
+  document.getElementById('checkoutButton').disabled=!entries.length;
+
+  box.querySelectorAll('[data-inc]').forEach(b=>{
+    b.addEventListener('click',()=>add(b.dataset.inc));
+  });
+
+  box.querySelectorAll('[data-dec]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const id=b.dataset.dec;
+      cart[id]--;
+      if(cart[id]<=0)delete cart[id];
+      renderCart();
+    });
+  });
+
+  box.querySelectorAll('[data-remove]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      delete cart[b.dataset.remove];
+      renderCart();
+    });
+  });
+}
+
+document.getElementById('checkoutForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+
+  const button=document.getElementById('checkoutButton');
+  const message=document.getElementById('checkoutMessage');
+  const email=document.getElementById('checkoutEmail').value.trim();
+
+  const entries=Object.entries(cart).filter(([id,q])=>q>0&&catalog[id]);
+
+  if(!entries.length){
+    message.textContent='Your bag is empty.';
+    return;
+  }
+
+  if(!email){
+    message.textContent='Please enter your email address.';
+    return;
+  }
+
+  button.disabled=true;
+  message.textContent='Creating your order…';
+
+  const items=entries.map(([id,quantity])=>({
+    product_id:id,
+    quantity
+  }));
+
+  try{
+    const {data,error}=await supabaseClient.rpc('create_order',{
+      p_customer_email:email,
+      p_items:items
+    });
+
+    if(error)throw error;
+    if(!data||!data.order_id)throw new Error('The order response was incomplete.');
+
+    cart={};
+    renderCart();
+
+    message.textContent='Order created successfully. Order ID: '+data.order_id+
+      '. Total: '+Number(data.total).toFixed(2)+' '+data.currency+
+      '. Status: '+data.status+'.';
+
+  }catch(err){
+    message.textContent='Could not create order: '+(err.message||'Please try again.');
+  }finally{
+    button.disabled=!Object.keys(cart).length;
+  }
+});
+
+document.getElementById('searchForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  renderProducts();
+  document.getElementById('discover').scrollIntoView({behavior:'smooth'});
+});
+
+input.addEventListener('input',renderProducts);
+
+document.querySelectorAll('[data-filter]').forEach(a=>{
+  a.addEventListener('click',()=>{
+    activeCategory=a.dataset.filter;
+    renderProducts();
+  });
+});
 
 function setAdminState(user){
   currentUser=user;
+
   const isAdmin=!!user&&user.id===ADMIN_USER_ID;
+
   document.getElementById('loginPanel').classList.toggle('hidden',isAdmin);
   document.getElementById('adminPanel').classList.toggle('hidden',!isAdmin);
   document.getElementById('adminTitle').textContent=isAdmin?'Manage NEXORA':'Administrator access';
+
   if(user&&!isAdmin){
     document.getElementById('loginPanel').classList.remove('hidden');
     document.getElementById('adminPanel').classList.add('hidden');
     document.getElementById('loginMessage').textContent='This account is not authorized to manage NEXORA.';
   }
+
   if(isAdmin){
     document.getElementById('adminEmail').textContent=user.email||'';
     loadAdminProducts();
@@ -99,14 +647,25 @@ document.getElementById('openAdmin').addEventListener('click',async()=>{
 
 document.getElementById('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const button=document.getElementById('loginButton'),msg=document.getElementById('loginMessage');
-  button.disabled=true;msg.textContent='Signing in…';
+
+  const button=document.getElementById('loginButton');
+  const msg=document.getElementById('loginMessage');
+
+  button.disabled=true;
+  msg.textContent='Signing in…';
+
   const {data,error}=await supabaseClient.auth.signInWithPassword({
     email:document.getElementById('loginEmail').value.trim(),
     password:document.getElementById('loginPassword').value
   });
+
   button.disabled=false;
-  if(error){msg.textContent=error.message;return}
+
+  if(error){
+    msg.textContent=error.message;
+    return;
+  }
+
   document.getElementById('loginPassword').value='';
   setAdminState(data.user);
 });
@@ -129,39 +688,94 @@ function resetForm(){
 
 async function loadAdminProducts(){
   if(!currentUser||currentUser.id!==ADMIN_USER_ID)return;
+
   const list=document.getElementById('adminProductList');
   list.innerHTML='<p class="empty">Loading…</p>';
-  const {data,error}=await supabaseClient.from('products').select('*').order('created_at',{ascending:false});
-  if(error){list.innerHTML='<p class="message">'+esc(error.message)+'</p>';return}
+
+  const {data,error}=await supabaseClient
+    .from('products')
+    .select('*')
+    .order('created_at',{ascending:false});
+
+  if(error){
+    list.innerHTML='<p class="message">'+esc(error.message)+'</p>';
+    return;
+  }
+
   document.getElementById('adminProductCount').textContent=(data||[]).length+' products';
-  if(!data?.length){list.innerHTML='<p class="empty">No products yet. Add your first product above.</p>';return}
-  list.innerHTML=data.map(p=>`<div class="admin-product-row"><div><strong>${esc(p.name)} <span class="status ${p.is_active?'':'hidden'}">${p.is_active?'PUBLISHED':'HIDDEN'}</span></strong><small>${esc(p.category||'')} · €${Number(p.price).toFixed(2)}</small></div><div class="admin-product-actions"><button type="button" data-edit="${esc(p.id)}">Edit</button><button type="button" data-toggle="${esc(p.id)}">${p.is_active?'Hide':'Publish'}</button><button type="button" class="danger" data-delete="${esc(p.id)}">Delete</button></div></div>`).join('');
-  list.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{
-    const p=data.find(x=>x.id===b.dataset.edit);
-    document.getElementById('editId').value=p.id;
-    document.getElementById('productName').value=p.name;
-    document.getElementById('productCategory').value=p.category||'AI & Software';
-    document.getElementById('productPrice').value=p.price;
-    document.getElementById('productDescription').value=p.description||'';
-    document.getElementById('productImage').value=p.image_url||'';
-    document.getElementById('productPublished').checked=!!p.is_active;
-    document.getElementById('saveProduct').textContent='Save changes';
-  }));
-  list.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',async()=>{
-    const p=data.find(x=>x.id===b.dataset.toggle);
-    const {error}=await supabaseClient.from('products').update({is_active:!p.is_active}).eq('id',p.id);
-    if(error)alert(error.message);
-    else{await loadAdminProducts();await loadProducts()}
-  }));
-  list.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',async()=>{
-    if(!confirm('Delete this product permanently?'))return;
-    const {error}=await supabaseClient.from('products').delete().eq('id',b.dataset.delete);
-    if(error)alert(error.message);
-    else{await loadAdminProducts();await loadProducts()}
-  }));
+
+  if(!data?.length){
+    list.innerHTML='<p class="empty">No products yet. Add your first product above.</p>';
+    return;
+  }
+
+  list.innerHTML=data.map(p=>`
+    <div class="admin-product-row">
+      <div>
+        <strong>${esc(p.name)}
+          <span class="status ${p.is_active?'':'hidden'}">${p.is_active?'PUBLISHED':'HIDDEN'}</span>
+        </strong>
+        <small>${esc(p.category||'')} · €${Number(p.price).toFixed(2)}</small>
+      </div>
+      <div class="admin-product-actions">
+        <button type="button" data-edit="${esc(p.id)}">Edit</button>
+        <button type="button" data-toggle="${esc(p.id)}">${p.is_active?'Hide':'Publish'}</button>
+        <button type="button" class="danger" data-delete="${esc(p.id)}">Delete</button>
+      </div>
+    </div>
+  `).join('');
+
+  list.querySelectorAll('[data-edit]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const p=data.find(x=>x.id===b.dataset.edit);
+
+      document.getElementById('editId').value=p.id;
+      document.getElementById('productName').value=p.name;
+      document.getElementById('productCategory').value=p.category||'AI & Software';
+      document.getElementById('productPrice').value=p.price;
+      document.getElementById('productDescription').value=p.description||'';
+      document.getElementById('productImage').value=p.image_url||'';
+      document.getElementById('productPublished').checked=!!p.is_active;
+      document.getElementById('saveProduct').textContent='Save changes';
+    });
+  });
+
+  list.querySelectorAll('[data-toggle]').forEach(b=>{
+    b.addEventListener('click',async()=>{
+      const p=data.find(x=>x.id===b.dataset.toggle);
+
+      const {error}=await supabaseClient
+        .from('products')
+        .update({is_active:!p.is_active})
+        .eq('id',p.id);
+
+      if(error)alert(error.message);
+      else{
+        await loadAdminProducts();
+        await loadProducts();
+      }
+    });
+  });
+
+  list.querySelectorAll('[data-delete]').forEach(b=>{
+    b.addEventListener('click',async()=>{
+      if(!confirm('Delete this product permanently?'))return;
+
+      const {error}=await supabaseClient
+        .from('products')
+        .delete()
+        .eq('id',b.dataset.delete);
+
+      if(error)alert(error.message);
+      else{
+        await loadAdminProducts();
+        await loadProducts();
+      }
+    });
+  });
 }
 
-/* Load private customer orders from Supabase */
+/* Load private customer orders and allow the administrator to update their status */
 async function loadAdminOrders(){
   if(!currentUser||currentUser.id!==ADMIN_USER_ID)return;
 
@@ -183,24 +797,80 @@ async function loadAdminOrders(){
     return;
   }
 
-  list.innerHTML=data.map(order=>{
-    const items=(order.order_items||[]).map(item=>
-      `<div class="order-item">
-        ${esc(item.product_name)} × ${Number(item.quantity)} — €${(Number(item.unit_price)*Number(item.quantity)).toFixed(2)}
-      </div>`
-    ).join('');
+  const allowedStatuses=['pending','paid','completed','cancelled'];
 
-    return `<article class="order-card">
-      <div class="order-top">
-        <strong class="order-email">${esc(order.customer_email)}</strong>
-        <strong class="order-total">€${Number(order.total).toFixed(2)} ${esc(order.currency)}</strong>
+  list.innerHTML=data.map(order=>{
+    const items=(order.order_items||[]).map(item=>`
+      <div class="order-item">
+        ${esc(item.product_name)} × ${Number(item.quantity)} — €${(Number(item.unit_price)*Number(item.quantity)).toFixed(2)}
       </div>
-      <div class="order-meta">Order ID: ${esc(order.id)}</div>
-      <div class="order-meta">Date: ${esc(new Date(order.created_at).toLocaleString())}</div>
-      <span class="order-status">Status: ${esc(order.status)}</span>
-      <div class="order-items">${items||'<span class="empty">No order items</span>'}</div>
-    </article>`;
+    `).join('');
+
+    const currentStatus=allowedStatuses.includes(order.status)?order.status:'pending';
+
+    const options=allowedStatuses.map(status=>`
+      <option value="${status}" ${currentStatus===status?'selected':''}>${status}</option>
+    `).join('');
+
+    return `
+      <article class="order-card">
+        <div class="order-top">
+          <strong class="order-email">${esc(order.customer_email)}</strong>
+          <strong class="order-total">€${Number(order.total).toFixed(2)} ${esc(order.currency)}</strong>
+        </div>
+
+        <div class="order-meta">Order ID: ${esc(order.id)}</div>
+        <div class="order-meta">Date: ${esc(new Date(order.created_at).toLocaleString())}</div>
+
+        <span class="order-status">Status: ${esc(order.status)}</span>
+
+        <div class="order-items">
+          ${items||'<span class="empty">No order items</span>'}
+        </div>
+
+        <div class="order-status-controls">
+          <select class="order-status-select" data-status-select="${esc(order.id)}">
+            ${options}
+          </select>
+          <button
+            type="button"
+            class="order-save"
+            data-save-status="${esc(order.id)}">
+            Save status
+          </button>
+        </div>
+      </article>
+    `;
   }).join('');
+
+  list.querySelectorAll('[data-save-status]').forEach(button=>{
+    button.addEventListener('click',async()=>{
+      if(!currentUser||currentUser.id!==ADMIN_USER_ID)return;
+
+      const orderId=button.dataset.saveStatus;
+      const select=list.querySelector(`[data-status-select="${orderId}"]`);
+      const newStatus=select?.value;
+
+      if(!allowedStatuses.includes(newStatus))return;
+
+      button.disabled=true;
+      button.textContent='Saving…';
+
+      const {error}=await supabaseClient
+        .from('orders')
+        .update({status:newStatus})
+        .eq('id',orderId);
+
+      if(error){
+        alert('Could not update order: '+error.message);
+        button.disabled=false;
+        button.textContent='Save status';
+        return;
+      }
+
+      await loadAdminOrders();
+    });
+  });
 }
 
 document.getElementById('refreshOrders').addEventListener('click',loadAdminOrders);
@@ -209,16 +879,29 @@ document.getElementById('cancelEdit').addEventListener('click',resetForm);
 
 document.getElementById('productForm').addEventListener('submit',async e=>{
   e.preventDefault();
+
   if(!currentUser||currentUser.id!==ADMIN_USER_ID){
     document.getElementById('adminMessage').textContent='Please sign in as the NEXORA administrator.';
     return;
   }
-  const button=document.getElementById('saveProduct'),msg=document.getElementById('adminMessage');
-  button.disabled=true;msg.textContent='Saving…';
+
+  const button=document.getElementById('saveProduct');
+  const msg=document.getElementById('adminMessage');
+
+  button.disabled=true;
+  msg.textContent='Saving…';
+
   const name=document.getElementById('productName').value.trim();
-  const slug=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Math.random().toString(36).slice(2,7);
+
+  const slug=name.toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-z0-9]+/g,'-')
+    .replace(/^-|-$/g,'')+'-'+Math.random().toString(36).slice(2,7);
+
   const payload={
-    name,slug,
+    name,
+    slug,
     category:document.getElementById('productCategory').value,
     price:Number(document.getElementById('productPrice').value),
     currency:'EUR',
@@ -226,12 +909,23 @@ document.getElementById('productForm').addEventListener('submit',async e=>{
     image_url:document.getElementById('productImage').value.trim()||null,
     is_active:document.getElementById('productPublished').checked
   };
+
   const id=document.getElementById('editId').value;
-  const result=id?await supabaseClient.from('products').update(payload).eq('id',id):await supabaseClient.from('products').insert(payload);
+
+  const result=id
+    ?await supabaseClient.from('products').update(payload).eq('id',id)
+    :await supabaseClient.from('products').insert(payload);
+
   button.disabled=false;
-  if(result.error){msg.textContent='Save failed: '+result.error.message;return}
+
+  if(result.error){
+    msg.textContent='Save failed: '+result.error.message;
+    return;
+  }
+
   msg.textContent='Saved successfully.';
   resetForm();
+
   await loadAdminProducts();
   await loadProducts();
 });
